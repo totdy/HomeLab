@@ -82,7 +82,7 @@ To do
 - [x] Create `apps` pool on NVMe and mirror pool on HDDs, move system dataset to `apps`
 - [x] Enable HDD standby, monthly scrub, SMART tests
 - [ ] Deploy 
-	- [ ] GreenhouseCMS
+	- [x] GreenhouseCMS
 	- [x] Immich
 	- [ ] SyncThing
 - [ ] Set DHCP reservation for the ZimaBoard on the router
