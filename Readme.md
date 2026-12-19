@@ -1,7 +1,7 @@
 # Source code
 https://github.com/totdy/HomeLab
 # References
-![20261204_104925.jpg|300](references/20261204_104925.jpg) ![20261204_104947.jpg|300](references/20261204_104947.jpg)
+![20261204_104925.jpg|300](screens/20261204_104925.jpg) ![20261204_104947.jpg|300](screens/20261204_104947.jpg)
 # Description 
 ## Hardware
 - Zima Board 2 16GB RAM 64GB eMMC (58.3GB usable), used 320€
