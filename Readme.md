@@ -1,31 +1,31 @@
 # Source code
 https://github.com/totdy/HomeLab
 # References
-![[20261204_104925.jpg|300]] ![[20261204_104947.jpg|300]]
+![20261204_104925.jpg|300](references/20261204_104925.jpg) ![20261204_104947.jpg|300](references/20261204_104947.jpg)
 # Description 
 ## Hardware
 - Zima Board 2 16GB RAM 64GB eMMC (58.3GB usable), used 320€
-	- ![[zimaboard-2.png|300]]
+	- ![zimaboard-2.png|300](references/zimaboard-2.png)
 	- Intel N150, 2× onboard SATA 3.0 + SATA power (Y-cable), 2× 2.5GbE, Mini DisplayPort only for video
 	- PCIe slot is x4 physical but **PCIe 3.0 x2** electrical (~2GB/s), **no bifurcation**
 	- 12V/5A 60W adapter, enough for 2× 3.5" HDDs on the Y-cable
 - Zima NAS Cage, used 30€
-	- ![[2-bay-hdd-rack-tray-for-zimaboard-2.png|300]]
+	- ![2-bay-hdd-rack-tray-for-zimaboard-2.png|300](references/2-bay-hdd-rack-tray-for-zimaboard-2.png)
 - Seagate 1TB 3.5 HDD ST1000DM010, owned
-	- ![[Seagate-ST1000DM010.jpeg|300]]
+	- ![Seagate-ST1000DM010.jpeg|300](references/Seagate-ST1000DM010.jpeg)
 - WD Black 1TB 3.5 HDD WD1001FAES-75W7A0, used 25€
 	- Old desktop drive, watch SMART (Reallocated / Pending sectors RAW = 0)
-	- ![[wd-black.png|300]]
+	- ![wd-black.png|300](references/wd-black.png)
 - Micron 512GB NVMe SSD (MTFDKCD512QFM), owned
-	- ![[Micron-nvme-512gb.jpg|300]]
+	- ![Micron-nvme-512gb.jpg|300](references/Micron-nvme-512gb.jpg)
 - Solidigm 512GB NVMe SSD (SSDPFPNU512GZ), used 34€
-	- ![[Solidigm-nvme-512gb.jpg|300]]
+	- ![Solidigm-nvme-512gb.jpg|300](references/Solidigm-nvme-512gb.jpg)
 - JEYI M.2 NVME SSD to PCIe 4.0 x4 adapter (passive), 7.74€
-	- ![[Jeyi-nvme-to-pcie-4x4.jpg|300]]
+	- ![Jeyi-nvme-to-pcie-4x4.jpg|300](references/Jeyi-nvme-to-pcie-4x4.jpg)
 - WD 1TB 2.5 HDD Elements usb drive, owned
-	- ![[wd-elements.jpeg|300]]
+	- ![wd-elements.jpeg|300](references/wd-elements.jpeg)
 - LMP Mini DisplayPort to HDMI adapter, used 5€
-	- ![[mini-dp-to-hdmi.jpeg|300]]
+	- ![mini-dp-to-hdmi.jpeg|300](references/mini-dp-to-hdmi.jpeg)
 
 ## Storage layout 
 
@@ -47,7 +47,7 @@ https://github.com/totdy/HomeLab
 	- Music sync
 - Docker
 	- Local GreenhouseCMS host (Vue + FastAPI + SQLite + nginx)
-	- Expose nginx on port **8080** (80 is taken by the NAS UI), add `restart: unless-stopped`
+	- Expose nginx on port **30080** (80 is taken by the NAS UI), add `restart: unless-stopped`
 	- Nightly SQLite `.backup` of `greenhouse.db` to the HDD mirror + USB drive
 
 ### OS decisions
