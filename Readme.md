@@ -48,7 +48,7 @@ https://github.com/totdy/HomeLab
 - Docker
 	- Local GreenhouseCMS host (Vue + FastAPI + SQLite + nginx)
 	- Expose nginx on port **30080** (80 is taken by the NAS UI), add `restart: unless-stopped`
-	- Nightly SQLite `.backup` of `greenhouse.db` to the HDD mirror + USB drive
+	- Daily ZFS snapshot of `apps/greenhousecms`, replicated to `hdds/backups/greenhousecms` (see Schedules)
 
 ### OS decisions
 - **ZimaOS Plus** (shipped on eMMC): it's Chinese and mostly closed source, no ZFS. 
@@ -58,6 +58,34 @@ https://github.com/totdy/HomeLab
 - **OpenMediaVault**: not liked. 
 - **Proxmox**: too much.
 - **TrueNAS**: chosen. Open source, ZFS, apps on NVMe, HDDs can sleep.
+
+## Schedules
+Everything runs in the daytime so the HDDs can sleep at night.
+
+### Disks
+- `sda`, `sdb`: standby after 10 min, power level 127, SMART checks on
+
+### TrueNAS
+
+| Task                                                   | Schedule                          | Keep    | Notes                                    |
+| ------------------------------------------------------ | --------------------------------- | ------- | ---------------------------------------- |
+| Scrub `hdds` and `apps`                                | Sunday 13:00                      |         |                                          |
+| Snapshot `hdds`                                        | Daily 18:00                       | 1 month | Excludes `hdds/backups/greenhousecms`    |
+| Snapshot `apps/greenhousecms`                          | Daily 18:00                       | 1 week  |                                          |
+| Replication `apps/greenhousecms` → `hdds/backups/greenhousecms` | Automatic after the `apps` snapshot | 1 month |                                    |
+| SMART short test, all disks                            | Daily 10:00                       |         |                                          |
+| SMART long test, `sda` and `sdb`                       | 1st of the month 11:00            |         |                                          |
+
+### Immich
+
+| Job                 | Schedule    |
+| ------------------- | ----------- |
+| External libs check | Daily 12:00 |
+| DB dump             | Daily 13:00 |
+| Missing files       | Daily 14:00 |
+| Unmonitored files   | Daily 14:00 |
+| Files checksum      | Daily 14:00 |
+| Daily jobs          | Daily 16:00 |
 
 ## Notes
 - Do **not** put a GPU (1050 Ti) straight in the PCIe slot: up to 75W from the slot, board is 60W total. Only with an externally powered riser/dock. Video on GPU won't show BIOS anyway.
